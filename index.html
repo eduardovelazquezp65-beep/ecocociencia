@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoConciencia</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7ef;
+  color: #263c2b;
+}
+
+header {
+  background: #245c3b;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 {
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: #e1eddb;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #245c3b;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  background: #347b4c;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+button:hover {
+  background: #245c3b;
+}
+
+section {
+  padding: 45px 8%;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 650px;
+  margin: 20px auto;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+select, input[type="radio"] {
+  margin: 10px;
+}
+
+select {
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #aaa;
+  width: 90%;
+  max-width: 350px;
+}
+
+.question {
+  text-align: left;
+  margin: 22px 0;
+  padding: 12px;
+  background: #f4f7ef;
+  border-radius: 9px;
+}
+
+.question label {
+  display: block;
+  margin: 10px 0;
+}
+
+#resultado {
+  display: none;
+  background: #e1eddb;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+footer {
+  background: #245c3b;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🌱 EcoConciencia</h2>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#evaluacion">Evaluación</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+  <h1>¿Realmente lo necesitas?</h1>
+  <p>
+    Antes de comprar, piensa en el impacto de tu decisión.
+    <br>
+    Aprovecha lo que tienes, consume responsablemente
+    y ayuda a cuidar nuestro planeta.
+  </p>
+  <button onclick="document.getElementById('evaluacion').scrollIntoView({behavior:'smooth'})">
+    Comenzar evaluación
+  </button>
+</div>
+
+<section id="evaluacion">
+  <h2>🌿 Evalúa tu próxima compra</h2>
+  <p>Responde estas preguntas antes de adquirir un producto.</p>
+
+  <div class="card">
+
+    <h3>¿Qué producto deseas comprar?</h3>
+
+    <select id="producto">
+      <option value="">Selecciona un producto</option>
+      <option>Ropa</option>
+      <option>Zapatos</option>
+      <option>Celular</option>
+      <option>Accesorios</option>
+      <option>Otros productos</option>
+    </select>
+
+    <form id="encuesta">
+
+      <div class="question">
+        <b>1. ¿Realmente necesitas este producto?</b>
+        <label><input type="radio" name="p1" value="si"> Sí</label>
+        <label><input type="radio" name="p1" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <b>2. ¿Ya tienes uno que todavía funciona?</b>
+        <label><input type="radio" name="p2" value="si"> Sí</label>
+        <label><input type="radio" name="p2" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <b>3. ¿Podrías reutilizar o reparar algo que ya tienes?</b>
+        <label><input type="radio" name="p3" value="si"> Sí</label>
+        <label><input type="radio" name="p3" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <b>4. ¿Lo compras solamente porque está de moda?</b>
+        <label><input type="radio" name="p4" value="si"> Sí</label>
+        <label><input type="radio" name="p4" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <b>5. ¿Estás seguro de que lo utilizarás durante mucho tiempo?</b>
+        <label><input type="radio" name="p5" value="si"> Sí</label>
+        <label><input type="radio" name="p5" value="no"> No</label>
+      </div>
+
+      <button type="button" onclick="evaluar()">
+        Ver mi resultado
+      </button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+  </div>
+</section>
+
+<section id="nosotros">
+  <h2>¿Qué es EcoConciencia?</h2>
+  <div class="card">
+    <p>
+      EcoConciencia es un proyecto que busca fomentar
+      el consumo responsable y disminuir las compras
+      innecesarias.
+    </p>
+    <p>
+      Nuestro propósito es promover el cuidado del medio
+      ambiente, el ahorro económico y una sociedad
+      más consciente sobre sus hábitos de consumo.
+    </p>
+    <h3>🌎 Compra menos, aprovecha más.</h3>
+  </div>
+</section>
+
+<footer>
+  <p>🌱 EcoConciencia | Por un consumo responsable</p>
+</footer>
+
+<script>
+function evaluar() {
+
+  const producto = document.getElementById("producto").value;
+
+  if (!producto) {
+    alert("Por favor, selecciona un producto.");
+    return;
+  }
+
+  const preguntas = ["p1","p2","p3","p4","p5"];
+  let respuestas = [];
+
+  for (let p of preguntas) {
+    const respuesta = document.querySelector(
+      'input[name="' + p + '"]:checked'
+    );
+
+    if (!respuesta) {
+      alert("Por favor, responde todas las preguntas.");
+      return;
+    }
+
+    respuestas.push(respuesta.value);
+  }
+
+  let puntos = 0;
+
+  if (respuestas[0] === "si") puntos++;
+  if (respuestas[1] === "no") puntos++;
+  if (respuestas[2] === "no") puntos++;
+  if (respuestas[3] === "no") puntos++;
+  if (respuestas[4] === "si") puntos++;
+
+  let mensaje = "";
+
+  if (puntos >= 4) {
+    mensaje = "Parece que tienes una necesidad real de adquirir este producto. Antes de comprar, compara opciones y considera alternativas responsables.";
+  } else if (puntos >= 2) {
+    mensaje = "¡Detente un momento y reflexiona! Tal vez puedas esperar, reutilizar o aprovechar algo que ya tienes.";
+  } else {
+    mensaje = "¡No parece necesario comprarlo por ahora! Aprovecha lo que tienes. Evitar una compra innecesaria también ayuda al planeta.";
+  }
+
+  const resultado = document.getElementById("resultado");
+
+  resultado.innerHTML =
+    "<h2>🌱 Tu evaluación EcoConciencia</h2>" +
+    "<p><b>Producto:</b> " + producto + "</p>" +
+    "<p>" + mensaje + "</p>" +
+    "<h3>Recuerda: cada decisión cuenta.</h3>" +
+    "<button onclick='location.reload()'>Nueva evaluación</button>";
+
+  resultado.style.display = "block";
+  resultado.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
